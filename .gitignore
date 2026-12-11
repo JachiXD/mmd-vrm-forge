@@ -1,0 +1,7 @@
+node_modules/
+dist/
+fixtures/
+out/
+*.log
+*.tsbuildinfo
+.DS_Store
