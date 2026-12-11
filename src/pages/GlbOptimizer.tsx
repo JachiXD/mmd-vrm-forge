@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Dropzone, type DroppedFile } from '../components/Dropzone';
+import { GeometryPanel } from '../components/GeometryPanel';
 import { StepList, type StepState } from '../components/StepList';
 import { SupportGrid } from '../components/SupportGrid';
 import { Icon } from '../components/Icon';
@@ -405,6 +406,12 @@ export function GlbOptimizer() {
     downloadBlob(result.blob, result.name);
   };
 
+  // Geometry output becomes the input of the streaming texture pipeline.
+  const handleUseForTextures = (next: File) => {
+    void handleFiles([{ file: next, path: next.name }]);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const handleReset = () => {
     needsReanalysis.current = false;
     client().reset();
@@ -428,14 +435,15 @@ export function GlbOptimizer() {
   return (
     <>
       <div className="tool-head">
-        <h1>GLB Texture Optimizer</h1>
+        <h1>GLB Optimizer</h1>
         <span className="badge cyan">Streaming</span>
         <span className="badge">Web Worker</span>
         <span className="badge">No upload</span>
       </div>
       <p className="lead">
-        Load a large GLB, inspect every embedded texture, and choose output sizes before you export.
-        Geometry is copied in chunks from disk. The full model is never loaded into one browser buffer.
+        Load a large GLB, then reduce its textures and its geometry. The texture pipeline streams from disk,
+        so the full model is never loaded into one browser buffer. Geometry optimization uses glTF-Transform
+        in a Web Worker and checks the rigging before it offers a download.
       </p>
 
       <div className="panel">
@@ -539,13 +547,15 @@ export function GlbOptimizer() {
         )}
       </div>
 
+      <GeometryPanel file={file} onUseForTextures={handleUseForTextures} />
+
       {analysis && (
         <>
           <div className="panel mt-16">
             <div className="panel-head">
               <div>
                 <div className="panel-title">
-                  <span className="num">2</span> Texture optimization
+                  <span className="num">3</span> Texture optimization
                 </div>
                 <p className="panel-sub">
                   Resize all textures together or adjust one texture. UVs, material assignments and alpha stay intact.
@@ -686,7 +696,7 @@ export function GlbOptimizer() {
                 <div className="panel-head">
                   <div>
                     <div className="panel-title">
-                      <span className="num">3</span> Texture settings
+                      <span className="num">4</span> Texture settings
                     </div>
                     <p className="panel-sub">These apply to every texture that has no individual override.</p>
                   </div>
@@ -812,7 +822,7 @@ export function GlbOptimizer() {
                 <div className="panel-head">
                   <div>
                     <div className="panel-title">
-                      <span className="num">4</span> Optimization preview
+                      <span className="num">5</span> Optimization preview
                     </div>
                     <p className="panel-sub">
                       Measured from the real asset data. Each changed texture is encoded once and the result is reused.
