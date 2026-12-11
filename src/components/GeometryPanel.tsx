@@ -3,14 +3,12 @@ import { Icon } from './Icon';
 import { StepList, type StepState } from './StepList';
 import { downloadBlob, errorMessage, formatBytes, formatCount, stripExtension } from '../lib/utils';
 import {
-  BREAKDOWN_LABELS,
   GEOMETRY_PRESETS,
   SIMPLIFY_OPTIONS,
   STRENGTH_LABELS,
   estimateGeometry,
   recommendSettings,
   simplifyRatio,
-  type BreakdownKey,
   type GeometryAnalysis,
   type GeometrySettings,
   type StrengthName,
@@ -611,6 +609,12 @@ export function GeometryPanel({ file, onUseForTextures }: Props) {
               </div>
             )}
 
+            <p className="note mt-12">
+              Geometry optimization reads the whole file into browser memory. For models above about 600 MB,
+              use the Texture optimization section first, because it streams from disk. Files above 1536 MB
+              stop with a clear memory message.
+            </p>
+
             <div style={{ display: 'flex', gap: 8, marginTop: 16 }}>
               <button
                 type="button"
@@ -836,4 +840,3 @@ export function GeometryPanel({ file, onUseForTextures }: Props) {
   );
 }
 
-export const geometryBreakdownLabel = (key: BreakdownKey): string => BREAKDOWN_LABELS[key];

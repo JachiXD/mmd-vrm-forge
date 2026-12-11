@@ -977,7 +977,7 @@ export function GlbOptimizer() {
                 'Textures that share one buffer view or point at an external file stay unchanged.',
                 'WebP is lossy at the selected quality. Pixel values can change slightly; transparency is kept.',
                 'If the browser cannot decode or encode an image, that image is kept unchanged and reported.',
-                'The model is not simplified. Use the VRM Optimizer for mesh reduction.',
+                'The texture section does not change geometry. Use Geometry optimization above for mesh reduction and compression.',
               ]}
             />
           </div>
